@@ -68,21 +68,17 @@ const EMPTY_EXPERIENCE: ExperienceForm = {
   sort_order: 10,
 };
 
-const PREVIEW_ADMIN_EMAIL = "admin@kavin.dev";
-const PREVIEW_ADMIN_PASS = "kavin-super-admin-2026";
-const PREVIEW_ADMIN_TOKEN = "kavin-admin-secret-2026";
-
 export default function AdminPage() {
   const { data, theme, toggleTheme, refreshPortfolio } = usePortfolio();
 
-  // Super Admin Auth State
+  // Super Admin Auth State (credentials live only in the private .env files)
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [adminEmail, setAdminEmail] = useState(PREVIEW_ADMIN_EMAIL);
-  const [loginEmail, setLoginEmail] = useState(PREVIEW_ADMIN_EMAIL);
+  const [adminEmail, setAdminEmail] = useState("");
+  const [loginEmail, setLoginEmail] = useState("");
   const [loginPassword, setLoginPassword] = useState("");
   const [loginLoading, setLoginLoading] = useState(false);
   const [loginError, setLoginError] = useState<string | null>(null);
-  const [adminToken, setAdminToken] = useState(PREVIEW_ADMIN_TOKEN);
+  const [adminToken, setAdminToken] = useState("");
 
   const [tab, setTab] = useState<AdminTab>("projects");
   const [loading, setLoading] = useState(false);
@@ -201,27 +197,14 @@ export default function AdminPage() {
       window.sessionStorage.setItem("kavin_super_admin_email", res.email);
       setLoginPassword("");
     } catch (err) {
-      // Fallback for Preview Mode when PHP backend is not running locally
       const msg = err instanceof Error ? err.message : "";
       const isNetworkErr =
-        msg.toLowerCase().includes("fetch") ||
-        msg.toLowerCase().includes("network") ||
-        msg === "";
-
-      if (
-        isNetworkErr &&
-        loginEmail.trim().toLowerCase() === PREVIEW_ADMIN_EMAIL &&
-        loginPassword === PREVIEW_ADMIN_PASS
-      ) {
-        setAdminToken(PREVIEW_ADMIN_TOKEN);
-        setAdminEmail(PREVIEW_ADMIN_EMAIL);
-        setIsAuthenticated(true);
-        window.sessionStorage.setItem("kavin_super_admin_token", PREVIEW_ADMIN_TOKEN);
-        window.sessionStorage.setItem("kavin_super_admin_email", PREVIEW_ADMIN_EMAIL);
-        setLoginPassword("");
-      } else {
-        setLoginError(msg || "Invalid Super Admin credentials.");
-      }
+        msg === "" || msg.toLowerCase().includes("fetch") || msg.toLowerCase().includes("network");
+      setLoginError(
+        isNetworkErr
+          ? "Can't reach the PHP backend. Make sure it is running on port 8000."
+          : msg || "Invalid Super Admin credentials."
+      );
     } finally {
       setLoginLoading(false);
     }
@@ -591,7 +574,8 @@ export default function AdminPage() {
                 required
                 value={loginEmail}
                 onChange={(e) => setLoginEmail(e.target.value)}
-                placeholder="admin@kavin.dev"
+                placeholder="you@example.com"
+                autoComplete="username"
                 className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-page)] px-4 py-3 text-sm text-[var(--text-primary)] focus:border-[var(--accent-border)] focus:outline-none"
               />
             </div>
@@ -633,11 +617,6 @@ export default function AdminPage() {
               Sign In as Super Admin
             </button>
           </form>
-
-          <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-3 text-[11px] text-[var(--text-muted)] font-mono-code space-y-1">
-            <div>Default Email: {PREVIEW_ADMIN_EMAIL}</div>
-            <div>Default Pass: {PREVIEW_ADMIN_PASS}</div>
-          </div>
         </div>
       </div>
     );

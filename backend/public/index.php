@@ -50,9 +50,14 @@ try {
         $email = trim((string) ($body['email'] ?? ''));
         $password = (string) ($body['password'] ?? '');
 
-        $expectedEmail = Env::get('ADMIN_EMAIL', 'admin@kavin.dev');
-        $expectedPass = Env::get('ADMIN_PASSWORD', 'kavin-super-admin-2026');
-        $token = Env::get('ADMIN_TOKEN', 'kavin-admin-secret-2026');
+        $expectedEmail = Env::get('ADMIN_EMAIL');
+        $expectedPass = Env::get('ADMIN_PASSWORD');
+        $token = Env::get('ADMIN_TOKEN');
+
+        // No built-in defaults: admin access stays locked until backend/.env sets all three.
+        if ($expectedEmail === '' || $expectedPass === '' || $token === '') {
+            Http::error('Admin login is not configured. Set ADMIN_EMAIL, ADMIN_PASSWORD and ADMIN_TOKEN in backend/.env.', 503);
+        }
 
         if (
             strcasecmp($email, $expectedEmail) === 0 &&

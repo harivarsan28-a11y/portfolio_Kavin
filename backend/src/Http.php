@@ -71,7 +71,10 @@ final class Http
 
     public static function requireAdmin(): void
     {
-        $expected = Env::get('ADMIN_TOKEN', 'kavin-admin-secret-2026');
+        $expected = Env::get('ADMIN_TOKEN');
+        if ($expected === '') {
+            self::error('Admin access is not configured: set ADMIN_TOKEN in backend/.env.', 503);
+        }
         $provided = $_SERVER['HTTP_X_ADMIN_TOKEN'] ?? '';
 
         if ($provided === '' && isset($_SERVER['HTTP_AUTHORIZATION'])) {

@@ -1,3 +1,4 @@
+import { timingSafeEqual } from "crypto";
 import mysql from "mysql2/promise";
 import { NextResponse } from "next/server";
 
@@ -21,18 +22,26 @@ export function getPool(): mysql.Pool {
   return globalForMysql.mysqlPool;
 }
 
-export const ADMIN_TOKEN =
-  process.env.ADMIN_TOKEN || "kavin-admin-secret-2026";
-export const ADMIN_EMAIL = process.env.ADMIN_EMAIL || "admin@kavin.dev";
-export const ADMIN_PASSWORD =
-  process.env.ADMIN_PASSWORD || "kavin-super-admin-2026";
+// No built-in defaults: admin access stays locked until frontend/.env.local sets these
+// (ADMIN_TOKEN must match the one in backend/.env).
+export const ADMIN_TOKEN = process.env.ADMIN_TOKEN || "";
+export const ADMIN_EMAIL = process.env.ADMIN_EMAIL || "";
+export const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "";
+
+/** Constant-time string comparison, so the token can't be guessed from response timing. */
+export function safeEqual(a: string, b: string): boolean {
+  const ab = Buffer.from(a);
+  const bb = Buffer.from(b);
+  return ab.length === bb.length && timingSafeEqual(ab, bb);
+}
 
 export function isAdminAuthorized(req: Request): boolean {
+  if (!ADMIN_TOKEN) return false;
   const token =
     req.headers.get("x-admin-token") ||
     req.headers.get("authorization")?.replace(/^Bearer\s+/i, "") ||
     "";
-  return token === ADMIN_TOKEN;
+  return token !== "" && safeEqual(token, ADMIN_TOKEN);
 }
 
 export function ok(data: unknown, status = 200) {
