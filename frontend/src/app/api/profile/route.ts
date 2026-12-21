@@ -38,12 +38,13 @@ export async function PUT(req: Request) {
     ];
 
     const updates: string[] = [];
-    const params: Record<string, unknown> = {};
+    const params: Record<string, string | number | null> = {};
 
     for (const field of allowed) {
       if (field in body) {
         updates.push(`\`${field}\` = :${field}`);
-        params[field] = body[field];
+        const value = body[field];
+        params[field] = typeof value === "number" || value === null ? value : String(value ?? "");
       }
     }
 

@@ -6,9 +6,9 @@ import type {
   Project,
 } from "@/types/portfolio";
 
-const API_BASE =
-  process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, "") ||
-  "http://localhost:8000/api";
+// Defaults to this app's own Next.js API routes (works on Vercel with no PHP server).
+// Set NEXT_PUBLIC_API_URL=http://localhost:8000/api to use the PHP backend instead.
+const API_BASE = process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, "") || "/api";
 
 interface ApiEnvelope<T> {
   ok: boolean;

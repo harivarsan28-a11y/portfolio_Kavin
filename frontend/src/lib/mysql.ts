@@ -14,6 +14,9 @@ export function getPool(): mysql.Pool {
       database: process.env.DB_NAME || "kavin_portfolio",
       user: process.env.DB_USER || "root",
       password: process.env.DB_PASSWORD || "",
+      // Cloud MySQL providers (Aiven, TiDB Cloud, Railway...) require TLS: set DB_SSL=true.
+      ssl: process.env.DB_SSL === "true" ? { rejectUnauthorized: true, minVersion: "TLSv1.2" } : undefined,
+      connectTimeout: 10000,
       waitForConnections: true,
       connectionLimit: 10,
       namedPlaceholders: true,

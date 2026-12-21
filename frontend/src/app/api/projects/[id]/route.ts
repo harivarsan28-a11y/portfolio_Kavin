@@ -64,17 +64,18 @@ export async function PUT(
     ];
 
     const updates: string[] = [];
-    const params: Record<string, unknown> = { id: numericId };
+    const params: Record<string, string | number | null> = { id: numericId };
 
     for (const field of allowed) {
       if (field in body) {
         updates.push(`\`${field}\` = :${field}`);
+        const value = body[field];
         if (field === "featured") {
-          params[field] = body[field] ? 1 : 0;
+          params[field] = value ? 1 : 0;
         } else if (field === "sort_order") {
-          params[field] = Number(body[field]);
+          params[field] = Number(value);
         } else {
-          params[field] = body[field];
+          params[field] = value === null || value === undefined ? null : String(value);
         }
       }
     }
