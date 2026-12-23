@@ -55,6 +55,34 @@ export function fail(error: string, status = 400) {
   return NextResponse.json({ ok: false, error }, { status });
 }
 
+const DB_UNREACHABLE_CODES = new Set([
+  "ECONNREFUSED",
+  "ENOTFOUND",
+  "ETIMEDOUT",
+  "EAI_AGAIN",
+  "ECONNRESET",
+  "PROTOCOL_CONNECTION_LOST",
+  "ER_ACCESS_DENIED_ERROR",
+  "ER_BAD_DB_ERROR",
+]);
+
+export const DB_UNAVAILABLE_MESSAGE =
+  "Database not connected. You can view the site, but changes can't be saved until an online MySQL database is connected.";
+
+/**
+ * Turns a database error into a response. Connection problems get a clear
+ * message instead of raw codes such as "connect ECONNREFUSED 127.0.0.1:3306";
+ * the real error is still logged on the server.
+ */
+export function dbFail(err: unknown, fallback: string) {
+  console.error(err);
+  const code = (err as { code?: string } | null)?.code;
+  if (code && DB_UNREACHABLE_CODES.has(code)) {
+    return fail(DB_UNAVAILABLE_MESSAGE, 503);
+  }
+  return fail(err instanceof Error ? err.message : fallback, 500);
+}
+
 export function parseJsonArray(val: unknown): string[] {
   if (Array.isArray(val)) return val.map(String);
   if (typeof val === "string") {

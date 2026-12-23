@@ -1,4 +1,4 @@
-import { fail, getPool, isAdminAuthorized, ok } from "@/lib/mysql";
+import { dbFail, fail, getPool, isAdminAuthorized, ok } from "@/lib/mysql";
 import type { ResultSetHeader } from "mysql2";
 
 export async function PATCH(
@@ -25,7 +25,7 @@ export async function PATCH(
     );
     return ok({ id: numericId, status });
   } catch (err) {
-    return fail(err instanceof Error ? err.message : "Failed to update status.", 500);
+    return dbFail(err, "Failed to update status.");
   }
 }
 
@@ -47,6 +47,6 @@ export async function DELETE(
     if (result.affectedRows === 0) return fail("Message not found.", 404);
     return ok({ deleted: true, id: numericId });
   } catch (err) {
-    return fail(err instanceof Error ? err.message : "Failed to delete message.", 500);
+    return dbFail(err, "Failed to delete message.");
   }
 }

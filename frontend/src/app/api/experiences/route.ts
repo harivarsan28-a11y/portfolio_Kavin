@@ -1,4 +1,4 @@
-import { fail, getPool, isAdminAuthorized, ok } from "@/lib/mysql";
+import { dbFail, fail, getPool, isAdminAuthorized, ok } from "@/lib/mysql";
 import { EXPERIENCE_COLUMNS, mapExperience, readExperienceBody } from "@/lib/experiences";
 import type { ResultSetHeader, RowDataPacket } from "mysql2";
 
@@ -9,7 +9,7 @@ export async function GET() {
     );
     return ok(rows.map(mapExperience));
   } catch (err) {
-    return fail(err instanceof Error ? err.message : "Database error.", 500);
+    return dbFail(err, "Database error.");
   }
 }
 
@@ -35,6 +35,6 @@ export async function POST(req: Request) {
     );
     return ok(mapExperience(rows[0]), 201);
   } catch (err) {
-    return fail(err instanceof Error ? err.message : "Failed to add experience.", 500);
+    return dbFail(err, "Failed to add experience.");
   }
 }

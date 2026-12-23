@@ -1,10 +1,4 @@
-import {
-  fail,
-  getPool,
-  isAdminAuthorized,
-  ok,
-  parseJsonArray,
-} from "@/lib/mysql";
+import { dbFail, fail, getPool, isAdminAuthorized, ok, parseJsonArray } from "@/lib/mysql";
 import type { ResultSetHeader, RowDataPacket } from "mysql2";
 
 export async function GET(
@@ -31,7 +25,7 @@ export async function GET(
       metrics: parseJsonArray(row.metrics),
     });
   } catch (err) {
-    return fail(err instanceof Error ? err.message : "Database error.", 500);
+    return dbFail(err, "Database error.");
   }
 }
 
@@ -124,7 +118,7 @@ export async function PUT(
       metrics: parseJsonArray(row.metrics),
     });
   } catch (err) {
-    return fail(err instanceof Error ? err.message : "Failed to update project.", 500);
+    return dbFail(err, "Failed to update project.");
   }
 }
 
@@ -148,6 +142,6 @@ export async function DELETE(
     if (result.affectedRows === 0) return fail("Project not found.", 404);
     return ok({ deleted: true, id: numericId });
   } catch (err) {
-    return fail(err instanceof Error ? err.message : "Failed to delete project.", 500);
+    return dbFail(err, "Failed to delete project.");
   }
 }

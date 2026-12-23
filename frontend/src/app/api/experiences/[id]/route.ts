@@ -1,4 +1,4 @@
-import { fail, getPool, isAdminAuthorized, ok } from "@/lib/mysql";
+import { dbFail, fail, getPool, isAdminAuthorized, ok } from "@/lib/mysql";
 import { EXPERIENCE_COLUMNS, mapExperience, readExperienceBody } from "@/lib/experiences";
 import type { ResultSetHeader, RowDataPacket } from "mysql2";
 
@@ -32,7 +32,7 @@ export async function PUT(
     );
     return ok(mapExperience(rows[0]));
   } catch (err) {
-    return fail(err instanceof Error ? err.message : "Failed to update experience.", 500);
+    return dbFail(err, "Failed to update experience.");
   }
 }
 
@@ -54,6 +54,6 @@ export async function DELETE(
     if (result.affectedRows === 0) return fail("Experience not found.", 404);
     return ok({ deleted: true, id: numericId });
   } catch (err) {
-    return fail(err instanceof Error ? err.message : "Failed to delete experience.", 500);
+    return dbFail(err, "Failed to delete experience.");
   }
 }

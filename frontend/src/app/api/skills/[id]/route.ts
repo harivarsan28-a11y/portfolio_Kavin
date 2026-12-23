@@ -1,4 +1,4 @@
-import { fail, getPool, isAdminAuthorized, ok } from "@/lib/mysql";
+import { dbFail, fail, getPool, isAdminAuthorized, ok } from "@/lib/mysql";
 import type { ResultSetHeader } from "mysql2";
 
 export async function DELETE(
@@ -19,6 +19,6 @@ export async function DELETE(
     if (result.affectedRows === 0) return fail("Skill not found.", 404);
     return ok({ deleted: true, id: numericId });
   } catch (err) {
-    return fail(err instanceof Error ? err.message : "Failed to delete skill.", 500);
+    return dbFail(err, "Failed to delete skill.");
   }
 }

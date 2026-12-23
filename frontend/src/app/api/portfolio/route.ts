@@ -1,4 +1,4 @@
-import { fail, getPool, ok, parseJsonArray } from "@/lib/mysql";
+import { dbFail, getPool, ok, parseJsonArray } from "@/lib/mysql";
 import type { RowDataPacket } from "mysql2";
 
 export async function GET() {
@@ -37,9 +37,6 @@ export async function GET() {
       experiences,
     });
   } catch (err) {
-    return fail(
-      err instanceof Error ? err.message : "Failed to load portfolio from MySQL.",
-      500
-    );
+    return dbFail(err, "Failed to load portfolio from MySQL.");
   }
 }

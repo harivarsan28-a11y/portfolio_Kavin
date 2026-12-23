@@ -1,6 +1,6 @@
 import { mkdir, writeFile } from "fs/promises";
 import path from "path";
-import { fail, getPool, isAdminAuthorized, ok } from "@/lib/mysql";
+import { dbFail, fail, getPool, isAdminAuthorized, ok } from "@/lib/mysql";
 
 export async function POST(req: Request) {
   if (!isAdminAuthorized(req)) {
@@ -37,9 +37,6 @@ export async function POST(req: Request) {
 
     return ok({ resume_url: resumeUrl });
   } catch (err) {
-    return fail(
-      err instanceof Error ? err.message : "Failed to upload resume.",
-      500
-    );
+    return dbFail(err, "Failed to upload resume.");
   }
 }

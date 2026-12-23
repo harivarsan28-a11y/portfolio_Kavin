@@ -1,4 +1,4 @@
-import { fail, getPool, isAdminAuthorized, ok } from "@/lib/mysql";
+import { dbFail, fail, getPool, isAdminAuthorized, ok } from "@/lib/mysql";
 import type { ResultSetHeader, RowDataPacket } from "mysql2";
 
 export async function GET(req: Request) {
@@ -12,7 +12,7 @@ export async function GET(req: Request) {
     );
     return ok(rows);
   } catch (err) {
-    return fail(err instanceof Error ? err.message : "Database error.", 500);
+    return dbFail(err, "Database error.");
   }
 }
 
@@ -43,6 +43,6 @@ export async function POST(req: Request) {
       201
     );
   } catch (err) {
-    return fail(err instanceof Error ? err.message : "Failed to save message.", 500);
+    return dbFail(err, "Failed to save message.");
   }
 }

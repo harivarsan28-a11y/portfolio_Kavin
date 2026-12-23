@@ -1,4 +1,4 @@
-import { fail, getPool, isAdminAuthorized, ok } from "@/lib/mysql";
+import { dbFail, fail, getPool, isAdminAuthorized, ok } from "@/lib/mysql";
 import type { RowDataPacket } from "mysql2";
 
 export async function GET() {
@@ -9,7 +9,7 @@ export async function GET() {
     if (!rows[0]) return fail("Profile not found.", 404);
     return ok(rows[0]);
   } catch (err) {
-    return fail(err instanceof Error ? err.message : "Database error.", 500);
+    return dbFail(err, "Database error.");
   }
 }
 
@@ -63,6 +63,6 @@ export async function PUT(req: Request) {
     );
     return ok(rows[0]);
   } catch (err) {
-    return fail(err instanceof Error ? err.message : "Failed to update profile.", 500);
+    return dbFail(err, "Failed to update profile.");
   }
 }

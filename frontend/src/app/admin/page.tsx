@@ -169,13 +169,15 @@ export default function AdminPage() {
         }
       }
     } catch {
-      setApiStatus({ connected: false, detail: "Preview Mode (PHP Offline)" });
+      setApiStatus({ connected: false, detail: "Preview Mode (database offline)" });
       setProjects(data.projects);
+      setSkills(data.skills);
+      setExperiences(data.experiences ?? []);
       setProfile(data.profile);
     } finally {
       setLoading(false);
     }
-  }, [adminToken, data.projects, data.profile]);
+  }, [adminToken, data.projects, data.profile, data.skills, data.experiences]);
 
   useEffect(() => {
     if (isAuthenticated) {
