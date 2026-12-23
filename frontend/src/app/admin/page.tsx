@@ -576,6 +576,10 @@ export default function AdminPage() {
                 onChange={(e) => setLoginEmail(e.target.value)}
                 placeholder="you@example.com"
                 autoComplete="username"
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
+                inputMode="email"
                 className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-page)] px-4 py-3 text-sm text-[var(--text-primary)] focus:border-[var(--accent-border)] focus:outline-none"
               />
             </div>
@@ -590,6 +594,10 @@ export default function AdminPage() {
                 value={loginPassword}
                 onChange={(e) => setLoginPassword(e.target.value)}
                 placeholder="Enter Super Admin password"
+                autoComplete="current-password"
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
                 className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-page)] px-4 py-3 text-sm text-[var(--text-primary)] focus:border-[var(--accent-border)] focus:outline-none"
               />
             </div>

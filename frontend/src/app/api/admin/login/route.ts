@@ -14,7 +14,8 @@ export async function POST(req: Request) {
   };
 
   const email = (body.email || "").trim().toLowerCase();
-  const password = body.password || "";
+  // Phone keyboards and password managers sometimes add stray spaces.
+  const password = (body.password || "").trim();
 
   if (email === ADMIN_EMAIL.toLowerCase() && safeEqual(password, ADMIN_PASSWORD)) {
     return ok({

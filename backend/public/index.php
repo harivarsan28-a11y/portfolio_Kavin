@@ -48,7 +48,7 @@ try {
     if ($path === '/api/admin/login' && $method === 'POST') {
         $body = Http::jsonBody();
         $email = trim((string) ($body['email'] ?? ''));
-        $password = (string) ($body['password'] ?? '');
+        $password = trim((string) ($body['password'] ?? ''));
 
         $expectedEmail = Env::get('ADMIN_EMAIL');
         $expectedPass = Env::get('ADMIN_PASSWORD');
