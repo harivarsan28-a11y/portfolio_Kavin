@@ -18,7 +18,7 @@ INSERT INTO `profile` (
   'hello@kavin.dev',
   'Available for Q1/Q2 2027 collaborations',
   'https://github.com/kavin-dev',
-  'https://linkedin.com/in/kavin-dev',
+  'https://www.linkedin.com/in/kavinraj-k-3299b63a1',
   'https://x.com/kavin_dev',
   '#contact',
   5,

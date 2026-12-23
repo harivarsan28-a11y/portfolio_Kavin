@@ -11,7 +11,7 @@ export const FALLBACK_PORTFOLIO: PortfolioData = {
     email: "hello@kavin.dev",
     availability_status: "Available for Q1/Q2 2027 collaborations",
     github_url: "https://github.com/kavin-dev",
-    linkedin_url: "https://linkedin.com/in/kavin-dev",
+    linkedin_url: "https://www.linkedin.com/in/kavinraj-k-3299b63a1",
     twitter_url: "https://x.com/kavin_dev",
     resume_url: "#contact",
     years_experience: 5,
