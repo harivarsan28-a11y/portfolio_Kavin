@@ -6,7 +6,7 @@ USE `kavin_portfolio`;
 
 INSERT INTO `profile` (
   `id`, `full_name`, `tagline`, `headline`, `bio`, `location`, `email`,
-  `availability_status`, `github_url`, `linkedin_url`, `twitter_url`, `resume_url`,
+  `availability_status`, `github_url`, `linkedin_url`, `instagram_url`, `resume_url`,
   `years_experience`, `projects_completed`, `happy_clients`
 ) VALUES (
   1,
@@ -19,7 +19,7 @@ INSERT INTO `profile` (
   'Available for Q1/Q2 2027 collaborations',
   'https://github.com/kavin-dev',
   'https://www.linkedin.com/in/kavinraj-k-3299b63a1',
-  'https://x.com/kavin_dev',
+  'https://www.instagram.com/s_k.kavin',
   '#contact',
   5,
   34,

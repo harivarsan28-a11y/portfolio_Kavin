@@ -11,6 +11,7 @@ import {
   FileText,
   Github,
   Layers,
+  Instagram,
   Linkedin,
   Mail,
   MapPin,
@@ -18,7 +19,6 @@ import {
   Rocket,
   Server,
   Sparkles,
-  Twitter,
   Users,
 } from "lucide-react";
 import { SiteShell } from "@/components/SiteShell";
@@ -406,7 +406,7 @@ export default function HomePage() {
                     {[
                       { url: profile.github_url, label: "GitHub", icon: Github, color: "#a78bfa" },
                       { url: profile.linkedin_url, label: "LinkedIn", icon: Linkedin, color: "#38bdf8" },
-                      { url: profile.twitter_url, label: "X / Twitter", icon: Twitter, color: "#22d3ee" },
+                      { url: profile.instagram_url, label: "Instagram", icon: Instagram, color: "#e1306c" },
                     ]
                       .filter((l) => l.url)
                       .map(({ url, label, icon: Icon, color }) => (

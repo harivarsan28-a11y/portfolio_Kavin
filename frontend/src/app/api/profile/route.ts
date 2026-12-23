@@ -30,7 +30,7 @@ export async function PUT(req: Request) {
       "availability_status",
       "github_url",
       "linkedin_url",
-      "twitter_url",
+      "instagram_url",
       "resume_url",
       "years_experience",
       "projects_completed",

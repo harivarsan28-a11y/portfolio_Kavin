@@ -9,7 +9,7 @@ export interface Profile {
   availability_status: string;
   github_url: string | null;
   linkedin_url: string | null;
-  twitter_url: string | null;
+  instagram_url: string | null;
   resume_url: string | null;
   years_experience: number;
   projects_completed: number;

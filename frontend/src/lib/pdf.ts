@@ -174,8 +174,7 @@ export function buildResumePdf(data: PortfolioData): jsPDF {
   };
 
   sideHeading("Contact", COPPER);
-  const twitter = profile.twitter_url && profile.twitter_url !== profile.github_url ? profile.twitter_url : null;
-  const contacts: { label: string; value: string; url?: string; color: RGB }[] = [
+ const contacts: { label: string; value: string; url?: string; color: RGB }[] = [
     { label: "Location", value: clean(profile.location), color: COPPER },
     {
       label: "Email",
@@ -185,7 +184,7 @@ export function buildResumePdf(data: PortfolioData): jsPDF {
     },
     { label: "GitHub", value: displayUrl(profile.github_url), url: profile.github_url ?? undefined, color: [36, 41, 47] },
     { label: "LinkedIn", value: displayUrl(profile.linkedin_url), url: profile.linkedin_url ?? undefined, color: [10, 102, 194] },
-    { label: "X / Twitter", value: displayUrl(twitter), url: twitter ?? undefined, color: [8, 145, 178] },
+    { label: "Instagram", value: displayUrl(profile.instagram_url), url: profile.instagram_url ?? undefined, color: [225, 48, 108] },
   ].filter((c) => c.value) as { label: string; value: string; url?: string; color: RGB }[];
 
   for (const c of contacts) {

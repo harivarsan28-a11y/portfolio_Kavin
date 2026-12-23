@@ -1569,11 +1569,11 @@ export default function AdminPage() {
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-xs text-[var(--text-secondary)]">Twitter / X URL</label>
+                <label className="text-xs text-[var(--text-secondary)]">Instagram URL</label>
                 <input
-                  value={profile.twitter_url ?? ""}
-                  onChange={(e) => setProfile({ ...profile, twitter_url: e.target.value || null })}
-                  placeholder="https://x.com/..."
+                  value={profile.instagram_url ?? ""}
+                  onChange={(e) => setProfile({ ...profile, instagram_url: e.target.value || null })}
+                  placeholder="https://instagram.com/..."
                   className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-page)] px-3.5 py-2.5 text-xs text-[var(--text-primary)] focus:border-[var(--accent-border)] focus:outline-none"
                 />
               </div>

@@ -22,7 +22,7 @@ CREATE TABLE IF NOT EXISTS `profile` (
   `availability_status` VARCHAR(80) NOT NULL DEFAULT 'Available for select projects',
   `github_url` VARCHAR(255) DEFAULT NULL,
   `linkedin_url` VARCHAR(255) DEFAULT NULL,
-  `twitter_url` VARCHAR(255) DEFAULT NULL,
+  `instagram_url` VARCHAR(255) DEFAULT NULL,
   `resume_url` VARCHAR(255) DEFAULT NULL,
   `years_experience` TINYINT UNSIGNED NOT NULL DEFAULT 4,
   `projects_completed` SMALLINT UNSIGNED NOT NULL DEFAULT 28,

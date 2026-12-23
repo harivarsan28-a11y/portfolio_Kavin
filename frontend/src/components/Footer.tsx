@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, Github, Linkedin, Mail, MapPin, Twitter } from "lucide-react";
+import { ArrowUpRight, Github, Instagram, Linkedin, Mail, MapPin } from "lucide-react";
 import { usePortfolio } from "./PortfolioProvider";
 import { BANNER_GRADIENT, BRAND_GRADIENT } from "@/lib/theme";
 
@@ -22,7 +22,7 @@ export function Footer() {
   const socials = [
     { url: profile.github_url, label: "GitHub", icon: Github, color: "#8b5cf6" },
     { url: profile.linkedin_url, label: "LinkedIn", icon: Linkedin, color: "#0ea5e9" },
-    { url: profile.twitter_url, label: "X / Twitter", icon: Twitter, color: "#06b6d4" },
+    { url: profile.instagram_url, label: "Instagram", icon: Instagram, color: "#e1306c" },
   ].filter((s) => s.url);
 
   return (
