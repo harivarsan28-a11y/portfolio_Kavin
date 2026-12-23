@@ -1,4 +1,4 @@
-import { getPool, ok } from "@/lib/mysql";
+import { DB_ENGINE, getPool, ok } from "@/lib/mysql";
 
 export async function GET() {
   let dbConnected = false;
@@ -7,13 +7,15 @@ export async function GET() {
     await getPool().query("SELECT 1");
     dbConnected = true;
   } catch (err) {
-    dbError = err instanceof Error ? err.message : "MySQL connection error";
+    console.error(err);
+    dbError = "Database connection error";
   }
 
   return ok({
     status: "ok",
     service: "kavin-portfolio-api",
-    php_version: "MySQL Direct",
+    php_version: DB_ENGINE === "postgres" ? "Postgres" : "MySQL Direct",
+    db_engine: DB_ENGINE,
     db_connected: dbConnected,
     db_error: dbError,
   });

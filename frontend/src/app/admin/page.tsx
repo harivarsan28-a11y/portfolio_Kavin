@@ -150,8 +150,8 @@ export default function AdminPage() {
       setApiStatus({
         connected: health.db_connected,
         detail: health.db_connected
-          ? `PHP ${health.php_version} · MySQL Connected`
-          : `PHP ${health.php_version} · MySQL Offline`,
+          ? `${health.php_version} · Database Connected`
+          : `${health.php_version} · Database Offline`,
       });
 
       const overview = await fetchPortfolioOverview();
@@ -762,7 +762,7 @@ export default function AdminPage() {
                   : "var(--text-secondary)",
               }}
             >
-              {apiStatus.connected ? "MySQL 8.4 Live onwards" : "Preview Mode"}
+              {apiStatus.connected ? "Database Live" : "Preview Mode"}
             </p>
           </div>
         </div>

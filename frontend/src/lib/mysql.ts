@@ -1,14 +1,88 @@
 import { timingSafeEqual } from "crypto";
 import mysql from "mysql2/promise";
+import { Pool as PgPool } from "pg";
 import { NextResponse } from "next/server";
 
-const globalForMysql = globalThis as unknown as {
+/**
+ * One query interface over two databases:
+ * - Postgres when DATABASE_URL / POSTGRES_URL is set (the live site: Vercel + Neon)
+ * - MySQL otherwise (local development with XAMPP)
+ *
+ * Routes write MySQL-style SQL with :named placeholders. For Postgres the
+ * placeholders become $1, $2…, backticks become double quotes, INSERTs get
+ * "RETURNING id", and results come back shaped like mysql2's
+ * ([rows] for SELECT, [{ insertId, affectedRows }] otherwise).
+ */
+export type DbParams = Record<string, unknown>;
+
+export interface DbPool {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  query<T = any>(sql: string, params?: DbParams): Promise<[T, undefined]>;
+}
+
+const PG_URL = process.env.DATABASE_URL || process.env.POSTGRES_URL || "";
+export const DB_ENGINE: "postgres" | "mysql" = PG_URL ? "postgres" : "mysql";
+
+const globalForDb = globalThis as unknown as {
   mysqlPool?: mysql.Pool;
+  pgPool?: PgPool;
 };
 
-export function getPool(): mysql.Pool {
-  if (!globalForMysql.mysqlPool) {
-    globalForMysql.mysqlPool = mysql.createPool({
+function toPostgres(sql: string, params: DbParams = {}) {
+  const values: unknown[] = [];
+  const positions = new Map<string, number>();
+  let text = sql
+    .replace(/`/g, '"')
+    .replace(/(?<![:\w]):([A-Za-z_]\w*)/g, (_match, name: string) => {
+      if (!(name in params)) throw new Error(`Missing SQL parameter :${name}`);
+      if (!positions.has(name)) {
+        values.push(params[name]);
+        positions.set(name, values.length);
+      }
+      return `$${positions.get(name)}`;
+    });
+  if (/^\s*insert\b/i.test(text) && !/\breturning\b/i.test(text)) {
+    text += " RETURNING id";
+  }
+  return { text, values };
+}
+
+function getPgPool(): PgPool {
+  if (!globalForDb.pgPool) {
+    globalForDb.pgPool = new PgPool({
+      connectionString: PG_URL,
+      max: 3,
+      idleTimeoutMillis: 10000,
+      connectionTimeoutMillis: 10000,
+    });
+  }
+  return globalForDb.pgPool;
+}
+
+const pgDb: DbPool = {
+  async query<T>(sql: string, params?: DbParams): Promise<[T, undefined]> {
+    const { text, values } = toPostgres(sql, params);
+    const res = await getPgPool().query(text, values);
+    if (res.command === "SELECT") return [res.rows as T, undefined];
+    const header = { insertId: Number(res.rows[0]?.id ?? 0), affectedRows: res.rowCount ?? 0 };
+    return [header as T, undefined];
+  },
+};
+
+const mysqlDb: DbPool = {
+  async query<T>(sql: string, params?: DbParams): Promise<[T, undefined]> {
+    const [result] = await getMysqlPool().query(sql, params as mysql.QueryValues);
+    return [result as T, undefined];
+  },
+};
+
+export function getPool(): DbPool {
+  return DB_ENGINE === "postgres" ? pgDb : mysqlDb;
+}
+
+function getMysqlPool(): mysql.Pool {
+  if (!globalForDb.mysqlPool) {
+    globalForDb.mysqlPool = mysql.createPool({
       host: process.env.DB_HOST || "127.0.0.1",
       port: Number(process.env.DB_PORT || 3306),
       database: process.env.DB_NAME || "kavin_portfolio",
@@ -22,7 +96,7 @@ export function getPool(): mysql.Pool {
       namedPlaceholders: true,
     });
   }
-  return globalForMysql.mysqlPool;
+  return globalForDb.mysqlPool;
 }
 
 // No built-in defaults: admin access stays locked until frontend/.env.local sets these
@@ -64,10 +138,17 @@ const DB_UNREACHABLE_CODES = new Set([
   "PROTOCOL_CONNECTION_LOST",
   "ER_ACCESS_DENIED_ERROR",
   "ER_BAD_DB_ERROR",
+  // Postgres: bad password, unknown database, connection failures
+  "28P01",
+  "28000",
+  "3D000",
+  "08001",
+  "08006",
+  "57P01",
 ]);
 
 export const DB_UNAVAILABLE_MESSAGE =
-  "Database not connected. You can view the site, but changes can't be saved until an online MySQL database is connected.";
+  "Database not connected. You can view the site, but changes can't be saved until the database is reachable.";
 
 /**
  * Turns a database error into a response. Connection problems get a clear
@@ -77,7 +158,8 @@ export const DB_UNAVAILABLE_MESSAGE =
 export function dbFail(err: unknown, fallback: string) {
   console.error(err);
   const code = (err as { code?: string } | null)?.code;
-  if (code && DB_UNREACHABLE_CODES.has(code)) {
+  const message = err instanceof Error ? err.message : "";
+  if ((code && DB_UNREACHABLE_CODES.has(code)) || /connection (terminated|timeout)/i.test(message)) {
     return fail(DB_UNAVAILABLE_MESSAGE, 503);
   }
   return fail(err instanceof Error ? err.message : fallback, 500);
