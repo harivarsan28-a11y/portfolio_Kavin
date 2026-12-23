@@ -15,7 +15,7 @@ INSERT INTO `profile` (
   'Crafting resilient web systems and editorial digital experiences.',
   'I partner with founders and product teams to design and engineer fast, memorable web applications—bridging refined Next.js interfaces with rock-solid PHP & MySQL architectures.',
   'Bengaluru, India',
-  'hello@kavin.dev',
+  'kavinrajk238@gmail.com',
   'Available for Q1/Q2 2027 collaborations',
   'https://github.com/kavin-dev',
   'https://www.linkedin.com/in/kavinraj-k-3299b63a1',

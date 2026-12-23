@@ -8,7 +8,7 @@ export const FALLBACK_PORTFOLIO: PortfolioData = {
     headline: "Crafting resilient web systems and editorial digital experiences.",
     bio: "I partner with founders and product teams to design and engineer fast, memorable web applications—bridging refined Next.js interfaces with rock-solid PHP & MySQL architectures.",
     location: "Bengaluru, India",
-    email: "hello@kavin.dev",
+    email: "kavinrajk238@gmail.com",
     availability_status: "Available for Q1/Q2 2027 collaborations",
     github_url: "https://github.com/kavin-dev",
     linkedin_url: "https://www.linkedin.com/in/kavinraj-k-3299b63a1",
